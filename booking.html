@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Booking</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="booking.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Fill Your Details</h2>
+
+    <!-- Location -->
+    <div class="section-title">📍 Location</div>
+    <label>Selected City / Hotel Location</label>
+    <input type="text" id="locationField" placeholder="Selected location" readonly>
+
+    <div class="counter">
+      <strong>Adults</strong>
+      <div class="counter-controls">
+        <button onclick="changeCount('adult', -1)">−</button>
+        <span id="adultCount">1</span>
+        <button onclick="changeCount('adult', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="counter">
+      <strong>Children</strong>
+      <div class="counter-controls">
+        <button onclick="changeCount('child', -1)">−</button>
+        <span id="childCount">0</span>
+        <button onclick="changeCount('child', 1)">+</button>
+      </div>
+    </div>
+
+    <div id="childNote" class="note"></div>
+
+    <!-- Dynamic Inputs -->
+    <div id="persons"></div>
+
+    <!-- Dates -->
+    <div class="section-title">📅 Stay Duration</div>
+
+    <label>Check-In Date</label>
+    <input type="date" required>
+
+    <label>Check-Out Date</label>
+    <input type="date" required>
+
+    <!-- Room -->
+    <div class="section-title">🛏 Room Type</div>
+
+    <label>Select Room Category</label>
+    <select>
+      <option value="">-- Choose Room Type --</option>
+      <option>Single Room (1 Adult)</option>
+      <option>Double Room (2 Adults)</option>
+      <option>Deluxe Room (Luxury Stay)</option>
+    </select>
+
+    <!-- Contact -->
+    <div class="section-title">📞 Contact Information</div>
+
+    <label>Phone Number</label>
+    <input type="tel" placeholder="Enter mobile number" required>
+
+    <label>Email Address</label>
+    <input type="email" placeholder="Enter email address" required>
+
+    <!-- Special Request -->
+    <div class="section-title">📝 Special Requests</div>
+    <textarea placeholder="Any special request (VIP guest, late check-in, food preference, etc.)"></textarea>
+
+    <button class="btn" onclick="confirmBooking()">Confirm Booking</button>
+  </div>
+  </div>
+
+  <script src="booking.js">
+  </script>
+
+</body>
+
+</html>
